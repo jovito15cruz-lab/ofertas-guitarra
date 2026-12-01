@@ -4,15 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comunidade VIP - Ofertas para Guitarristas</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1929650264867140');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1929650264867140&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: #111; color: #fff; text-align: center; padding: 20px; box-sizing: border-box;">
-  <h2 style="font-size: 22px; margin-bottom: 10px;">🎸 Comunidade VIP de Ofertas</h2>
-  <p style="color: #ccc; font-size: 16px; max-width: 320px; margin-bottom: 28px;">Toque no botão abaixo para acessar gratuitamente nossa comunidade de descontos:</p>
-  <button id="btn-acesso" style="cursor: pointer; border: none; display: block; width: 100%; max-width: 320px; padding: 18px 24px; background: #25D366; color: #fff; font-size: 18px; font-weight: bold; border-radius: 10px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);">ACESSAR AGORA ➔</button>
+  <h2 style="font-size: 20px; margin-bottom: 10px;">🎸 Abrindo convite do Grupo VIP...</h2>
+  <p style="color: #ccc; font-size: 15px; max-width: 300px; margin-bottom: 24px;">Toque em <strong>Continuar</strong> no aviso da tela para abrir o WhatsApp.</p>
+  <a id="link-grupo" href="#" style="display: block; width: 100%; max-width: 300px; padding: 16px 20px; background: #25D366; color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 10px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);">ENTRAR NO GRUPO VIP ➔</a>
+
   <script>
-    document.getElementById("btn-acesso").addEventListener("click", function() {
-      window.location.href = atob("aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9EaWt6MExJNXdoNTh2cUtDbEpQZTFk");
+    var destino = atob("aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9EaWt6MExJNXdoNTh2cUtDbEpQZTFk");
+    var botao = document.getElementById("link-grupo");
+    var disparou = false;
+    botao.href = destino;
+
+    function irParaGrupo() {
+      if (disparou) return;
+      disparou = true;
+      if (typeof fbq === "function") {
+        fbq('track', 'Lead');
+      }
+      setTimeout(function() {
+        window.location.href = destino;
+      }, 300);
+    }
+
+    botao.addEventListener("click", function(e) {
+      e.preventDefault();
+      irParaGrupo();
     });
+
+    setTimeout(irParaGrupo, 900);
   </script>
 </body>
 </html>
