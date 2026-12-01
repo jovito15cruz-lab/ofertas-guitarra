@@ -38,17 +38,19 @@
 
     // O evento Lead só dispara quando a pessoa toca no botão.
     // Não há redirecionamento automático.
-    botao.addEventListener("click", function(e) {
-      e.preventDefault();
-      if (disparou) return;
-      disparou = true;
-      if (typeof fbq === "function") {
-        fbq('track', 'Lead');
-      }
-      setTimeout(function() {
-        window.location.href = destino;
-      }, 300);
-    });
+  botao.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (disparou) return;
+    disparou = true;
+
+    if (typeof fbq === "function") {
+      fbq('trackCustom', 'WhatsAppClick');
+    }
+
+    setTimeout(function() {
+      window.location.href = destino;
+    }, 300);
+});
   </script>
 </body>
 </html>
