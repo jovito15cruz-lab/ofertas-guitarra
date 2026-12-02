@@ -30,27 +30,24 @@
   <a id="link-grupo" href="#" style="display: block; box-sizing: border-box; width: 100%; max-width: 320px; padding: 16px 20px; background: #25D366; color: #fff; text-decoration: none; font-size: 17px; font-weight: bold; border-radius: 10px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);">Entrar no grupo</a>
   <p style="color: #888; font-size: 13px; margin: 14px 0 0;">Ao tocar, o WhatsApp abre com o convite.</p>
 
-  <script>
+<script>
     var destino = atob("aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9EaWt6MExJNXdoNTh2cUtDbEpQZTFk");
     var botao = document.getElementById("link-grupo");
     var disparou = false;
     botao.href = destino;
 
-    // O evento Lead só dispara quando a pessoa toca no botão.
-    // Não há redirecionamento automático.
-  botao.addEventListener("click", function(e) {
-    e.preventDefault();
-    if (disparou) return;
-    disparou = true;
+    botao.addEventListener("click", function(e) {
+      e.preventDefault();
+      if (disparou) return;
+      disparou = true;
 
-    if (typeof fbq === "function") {
-      fbq('trackCustom', 'WhatsAppClick');
-    }
+      if (typeof fbq === "function") {
+        fbq('track', 'Lead');
+        fbq('trackCustom', 'WhatsAppClick');
+      }
 
-    setTimeout(function() {
-      window.location.href = destino;
-    }, 300);
-});
+      setTimeout(function() {
+        window.location.href = destino;
+      }, 650);
+    });
   </script>
-</body>
-</html>
